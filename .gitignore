@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Never commit local fleet data or DuckDB spill/WAL files.
+*.duckdb
+*.duckdb.*
+*.jsonl
+*.ndjson
+.tmp/
+
+# Local agent data, journals and native dependency/build trees.
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+vcpkg_installed/
+cmake-build-*/
+CMakeUserPresets.json
+.vs/
+
+# Frontend development dependencies and test output.
+/web/node_modules/
+/web/coverage/
+/web/.vite/
+
+# Local-only documentation, never published.
+/docs/

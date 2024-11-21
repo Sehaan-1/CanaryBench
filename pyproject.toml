@@ -1,0 +1,77 @@
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "canarybench"
+version = "0.1.0"
+description = "CanaryBench fleet telemetry, replay and build regression analysis"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1,<2.1",
+    "fastapi>=0.168,<0.169",
+    "httpx>=0.29,<0.30",
+    "numpy>=2.5.5,<2.6",
+    "pydantic>=2.14.4,<3",
+    "scipy>=1.18.1,<1.19",
+    "starlette>=1.10,<2",
+    "tzdata; sys_platform == 'win32'",
+    "uvicorn>=0.56,<0.57",
+]
+
+[project.scripts]
+canarybench-cli = "canarybench.commands:main"
+canarybench-gate = "canarybench.regression.cli:main"
+canarybench-ingest = "canarybench.ingest.cli:main"
+canarybench-replay = "canarybench.replay.cli:main"
+
+[dependency-groups]
+dev = [
+    "jsonschema>=4.26,<5",
+    "mypy>=2.4,<3",
+    "pytest>=9.2,<10",
+    "rfc3339-validator>=0.1.4,<1",
+    "ruff>=0.17,<0.18",
+    "scipy-stubs>=1.18.1.1,<1.19",
+    "types-jsonschema>=4.26,<5",
+]
+
+[tool.uv]
+# Match DuckDB's native wheel architectures, including Windows platform spellings.
+environments = [
+    "platform_machine == 'x86_64' or platform_machine == 'AMD64'",
+    "platform_machine == 'aarch64' or platform_machine == 'arm64' or platform_machine == 'ARM64'",
+]
+
+[tool.uv.build-backend]
+source-include = [
+    "schemas/**/*.json",
+    "scripts/export_schema.py",
+    "scripts/export_dashboard_schema.py",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"agent/tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "scripts", "tests", "agent/tests"]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_typed = true
+init_forbid_extra = true
+warn_required_dynamic_aliases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"

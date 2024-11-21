@@ -1,0 +1,146 @@
+{
+  "$id": "urn:canarybench:telemetry:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One device observation. Omitted or null measurements are unknown, not zero.",
+  "properties": {
+    "app_crash_count": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "App Crash Count",
+      "type": "integer"
+    },
+    "app_hang_count": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "App Hang Count",
+      "type": "integer"
+    },
+    "battery_drain_mw_hr": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Energy drained during the observation window, in mWh.",
+      "title": "Battery Drain Mw Hr"
+    },
+    "bios_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bios Version"
+    },
+    "boot_duration_ms": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Boot Duration Ms"
+    },
+    "captured_at": {
+      "description": "Event time with explicit offset, not arrival time.",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "device_id_hash": {
+      "description": "Pseudonymous 256-bit device digest, lowercase hex. Never a raw device ID.",
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Device Id Hash",
+      "type": "string"
+    },
+    "gpu_driver_version": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gpu Driver Version"
+    },
+    "idle_cpu_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Idle Cpu Pct",
+      "type": "number"
+    },
+    "oem_model": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+      "title": "Oem Model",
+      "type": "string"
+    },
+    "os_build": {
+      "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+      "title": "Os Build",
+      "type": "string"
+    },
+    "ring": {
+      "enum": [
+        "canary",
+        "beta",
+        "release"
+      ],
+      "title": "Ring",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "working_set_mb": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Working Set Mb",
+      "type": "number"
+    }
+  },
+  "required": [
+    "device_id_hash",
+    "ring",
+    "os_build",
+    "oem_model",
+    "app_hang_count",
+    "app_crash_count",
+    "idle_cpu_pct",
+    "working_set_mb",
+    "captured_at"
+  ],
+  "title": "TelemetryV1",
+  "type": "object"
+}

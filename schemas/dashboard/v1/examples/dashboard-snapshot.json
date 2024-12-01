@@ -1,0 +1,106 @@
+{
+  "schema_version": "dashboard.v1",
+  "generated_at": "2026-12-12T12:00:00Z",
+  "ring": "canary",
+  "window": {
+    "start": "2026-12-11T12:00:00Z",
+    "end": "2026-12-12T12:00:00Z",
+    "hours": 24
+  },
+  "totals": {
+    "observations": 5,
+    "devices": 3,
+    "latest_sample_at": "2026-12-12T11:55:00Z"
+  },
+  "builds": [
+    {
+      "os_build": "22621.1",
+      "observations": 4,
+      "devices": 2,
+      "latest_sample_at": "2026-12-12T11:55:00Z"
+    },
+    {
+      "os_build": "22621.0",
+      "observations": 1,
+      "devices": 1,
+      "latest_sample_at": "2026-12-12T11:30:00Z"
+    }
+  ],
+  "builds_truncated": false,
+  "selected_build": "22621.1",
+  "cohorts": [
+    {
+      "os_build": "22621.1",
+      "oem_model": "Acme Devices",
+      "gpu_driver_version": "31.0.15",
+      "observations": 4,
+      "devices": 2,
+      "boot_samples": 3,
+      "boot_p95_ms": 880.5,
+      "battery_samples": 0,
+      "battery_p95_mwh": null,
+      "hang_events": 2,
+      "crash_events": 1,
+      "idle_cpu_p05_pct": 4.1,
+      "working_set_mean_mb": 820.2
+    }
+  ],
+  "gates": [
+    {
+      "baseline_build": "22621.0",
+      "candidate_build": "22621.1",
+      "evaluated_at": "2026-12-12T11:00:00Z",
+      "verdict": "PASS",
+      "report_available": true,
+      "cohorts": [
+        {
+          "oem_model": "Acme Devices",
+          "gpu_driver_version": "31.0.15",
+          "verdict": "PASS",
+          "metrics": [
+            {
+              "metric": "boot_duration_ms",
+              "statistic": "p95",
+              "baseline_value": 500.0,
+              "candidate_value": 490.0,
+              "delta": -10.0,
+              "delta_pct": -2.0,
+              "status": "PASS",
+              "reason": "no_adverse_shift"
+            },
+            {
+              "metric": "battery_drain_mw_hr",
+              "statistic": "p95",
+              "baseline_value": 14.0,
+              "candidate_value": 13.0,
+              "delta": -1.0,
+              "delta_pct": -7.142857142857142,
+              "status": "PASS",
+              "reason": "no_adverse_shift"
+            },
+            {
+              "metric": "app_hang_count",
+              "statistic": "mean",
+              "baseline_value": 0.2,
+              "candidate_value": 0.1,
+              "delta": -0.1,
+              "delta_pct": -50.0,
+              "status": "PASS",
+              "reason": "no_adverse_shift"
+            },
+            {
+              "metric": "app_crash_count",
+              "statistic": "mean",
+              "baseline_value": 0.1,
+              "candidate_value": 0.05,
+              "delta": -0.05,
+              "delta_pct": -50.0,
+              "status": "PASS",
+              "reason": "no_adverse_shift"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

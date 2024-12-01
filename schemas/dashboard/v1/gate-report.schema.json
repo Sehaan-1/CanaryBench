@@ -1,0 +1,553 @@
+{
+  "$defs": {
+    "CohortResult": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_excluded": {
+          "maximum": 50000,
+          "minimum": 0,
+          "title": "Baseline Excluded",
+          "type": "integer"
+        },
+        "candidate_excluded": {
+          "maximum": 50000,
+          "minimum": 0,
+          "title": "Candidate Excluded",
+          "type": "integer"
+        },
+        "gpu_driver_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gpu Driver Version"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "oem_model": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+          "title": "Oem Model",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "BLOCK"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "oem_model",
+        "gpu_driver_version",
+        "baseline_excluded",
+        "candidate_excluded",
+        "metrics",
+        "verdict"
+      ],
+      "title": "CohortResult",
+      "type": "object"
+    },
+    "Distribution": {
+      "additionalProperties": false,
+      "properties": {
+        "mean": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Mean",
+          "type": "number"
+        },
+        "p05": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "P05",
+          "type": "number"
+        },
+        "p50": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "P50",
+          "type": "number"
+        },
+        "p95": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "P95",
+          "type": "number"
+        },
+        "p99": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "P99",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mean",
+        "p05",
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "title": "Distribution",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "adjusted_p": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Adjusted P",
+          "type": "number"
+        },
+        "block_at": {
+          "exclusiveMinimum": 0,
+          "title": "Block At",
+          "type": "number"
+        },
+        "cliffs_delta": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Cliffs Delta",
+          "type": "number"
+        },
+        "delta": {
+          "title": "Delta",
+          "type": "number"
+        },
+        "delta_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delta Pct"
+        },
+        "method": {
+          "enum": [
+            "mann_whitney_u",
+            "fisher_exact",
+            "constant"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "p_value": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P Value",
+          "type": "number"
+        },
+        "u_statistic": {
+          "minimum": 0,
+          "title": "U Statistic",
+          "type": "number"
+        },
+        "warn_at": {
+          "exclusiveMinimum": 0,
+          "title": "Warn At",
+          "type": "number"
+        }
+      },
+      "required": [
+        "method",
+        "u_statistic",
+        "cliffs_delta",
+        "p_value",
+        "adjusted_p",
+        "delta",
+        "delta_pct",
+        "warn_at",
+        "block_at"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GatePolicy": {
+      "additionalProperties": false,
+      "description": "Each metric override must explicitly supply both absolute and percentage limits.",
+      "properties": {
+        "alpha": {
+          "default": 0.05,
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "app_crash_count": {
+          "$ref": "#/$defs/Limits",
+          "default": {
+            "block_absolute": 0.005,
+            "block_pct": 0.0,
+            "warn_absolute": 0.002,
+            "warn_pct": 0.0
+          }
+        },
+        "app_hang_count": {
+          "$ref": "#/$defs/Limits",
+          "default": {
+            "block_absolute": 0.005,
+            "block_pct": 0.0,
+            "warn_absolute": 0.002,
+            "warn_pct": 0.0
+          }
+        },
+        "battery_drain_mw_hr": {
+          "$ref": "#/$defs/Limits",
+          "default": {
+            "block_absolute": 10.0,
+            "block_pct": 10.0,
+            "warn_absolute": 5.0,
+            "warn_pct": 5.0
+          }
+        },
+        "boot_duration_ms": {
+          "$ref": "#/$defs/Limits",
+          "default": {
+            "block_absolute": 1000.0,
+            "block_pct": 10.0,
+            "warn_absolute": 500.0,
+            "warn_pct": 5.0
+          }
+        },
+        "idle_cpu_pct": {
+          "$ref": "#/$defs/Limits",
+          "default": {
+            "block_absolute": 5.0,
+            "block_pct": 0.0,
+            "warn_absolute": 2.0,
+            "warn_pct": 0.0
+          }
+        },
+        "min_devices": {
+          "default": 30,
+          "maximum": 25000,
+          "minimum": 30,
+          "title": "Min Devices",
+          "type": "integer"
+        },
+        "require_battery": {
+          "default": false,
+          "title": "Require Battery",
+          "type": "boolean"
+        },
+        "working_set_mb": {
+          "$ref": "#/$defs/Limits",
+          "default": {
+            "block_absolute": 256.0,
+            "block_pct": 10.0,
+            "warn_absolute": 128.0,
+            "warn_pct": 5.0
+          }
+        }
+      },
+      "title": "GatePolicy",
+      "type": "object"
+    },
+    "GateRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_build": {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "title": "Baseline Build",
+          "type": "string"
+        },
+        "candidate_build": {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "title": "Candidate Build",
+          "type": "string"
+        },
+        "end": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "End",
+          "type": "string"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "ring": {
+          "enum": [
+            "canary",
+            "beta",
+            "release"
+          ],
+          "title": "Ring",
+          "type": "string"
+        },
+        "source_ring": {
+          "enum": [
+            "canary",
+            "beta",
+            "release"
+          ],
+          "title": "Source Ring",
+          "type": "string"
+        },
+        "start": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ring",
+        "baseline_build",
+        "candidate_build",
+        "start",
+        "end"
+      ],
+      "title": "GateRequest",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "block_absolute": {
+          "exclusiveMinimum": 0,
+          "maximum": 4294967295,
+          "title": "Block Absolute",
+          "type": "number"
+        },
+        "block_pct": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Block Pct",
+          "type": "number"
+        },
+        "warn_absolute": {
+          "exclusiveMinimum": 0,
+          "maximum": 4294967295,
+          "title": "Warn Absolute",
+          "type": "number"
+        },
+        "warn_pct": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Warn Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "warn_absolute",
+        "block_absolute",
+        "warn_pct",
+        "block_pct"
+      ],
+      "title": "Limits",
+      "type": "object"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/SideSummary"
+        },
+        "candidate": {
+          "$ref": "#/$defs/SideSummary"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metric": {
+          "enum": [
+            "boot_duration_ms",
+            "battery_drain_mw_hr",
+            "app_hang_count",
+            "app_crash_count",
+            "idle_cpu_pct",
+            "working_set_mb"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "battery_unobserved",
+            "insufficient_devices",
+            "no_adverse_shift",
+            "below_threshold",
+            "not_significant",
+            "warn_threshold",
+            "block_threshold"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "statistic": {
+          "enum": [
+            "p05",
+            "p95",
+            "mean"
+          ],
+          "title": "Statistic",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "PASS",
+                "WARN",
+                "BLOCK"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "SKIP",
+              "type": "string"
+            }
+          ],
+          "title": "Status"
+        },
+        "worse_when": {
+          "enum": [
+            "higher",
+            "lower"
+          ],
+          "title": "Worse When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "statistic",
+        "worse_when",
+        "baseline",
+        "candidate",
+        "evidence",
+        "status",
+        "reason"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "SideSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "devices": {
+          "maximum": 50000,
+          "minimum": 0,
+          "title": "Devices",
+          "type": "integer"
+        },
+        "distribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Distribution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observations": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Observations",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "devices",
+        "observations",
+        "distribution"
+      ],
+      "title": "SideSummary",
+      "type": "object"
+    }
+  },
+  "$id": "urn:canarybench:gate-report:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cohorts": {
+      "items": {
+        "$ref": "#/$defs/CohortResult"
+      },
+      "maxItems": 128,
+      "title": "Cohorts",
+      "type": "array"
+    },
+    "family_size": {
+      "maximum": 768,
+      "minimum": 0,
+      "title": "Family Size",
+      "type": "integer"
+    },
+    "policy": {
+      "$ref": "#/$defs/GatePolicy"
+    },
+    "reason": {
+      "enum": [
+        "no_observations",
+        "incomplete_coverage",
+        "regression",
+        "clear"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/GateRequest"
+    },
+    "schema_version": {
+      "const": "gate.v1",
+      "default": "gate.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "WARN",
+        "BLOCK"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request",
+    "policy",
+    "family_size",
+    "cohorts",
+    "verdict",
+    "reason"
+  ],
+  "title": "GateReport",
+  "type": "object"
+}

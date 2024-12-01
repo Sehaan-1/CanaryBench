@@ -1,0 +1,534 @@
+{
+  "$defs": {
+    "DashboardBuildSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "devices": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Devices",
+          "type": "integer"
+        },
+        "latest_sample_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "Latest Sample At",
+          "type": "string"
+        },
+        "observations": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Observations",
+          "type": "integer"
+        },
+        "os_build": {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "title": "Os Build",
+          "type": "string"
+        }
+      },
+      "required": [
+        "os_build",
+        "observations",
+        "devices",
+        "latest_sample_at"
+      ],
+      "title": "DashboardBuildSummary",
+      "type": "object"
+    },
+    "DashboardCohort": {
+      "additionalProperties": false,
+      "properties": {
+        "battery_p95_mwh": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Battery P95 Mwh"
+        },
+        "battery_samples": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Battery Samples",
+          "type": "integer"
+        },
+        "boot_p95_ms": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Boot P95 Ms"
+        },
+        "boot_samples": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Boot Samples",
+          "type": "integer"
+        },
+        "crash_events": {
+          "minimum": 0,
+          "title": "Crash Events",
+          "type": "integer"
+        },
+        "devices": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Devices",
+          "type": "integer"
+        },
+        "gpu_driver_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gpu Driver Version"
+        },
+        "hang_events": {
+          "minimum": 0,
+          "title": "Hang Events",
+          "type": "integer"
+        },
+        "idle_cpu_p05_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Idle Cpu P05 Pct",
+          "type": "number"
+        },
+        "observations": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Observations",
+          "type": "integer"
+        },
+        "oem_model": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+          "title": "Oem Model",
+          "type": "string"
+        },
+        "os_build": {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "title": "Os Build",
+          "type": "string"
+        },
+        "working_set_mean_mb": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Working Set Mean Mb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "os_build",
+        "oem_model",
+        "gpu_driver_version",
+        "observations",
+        "devices",
+        "boot_samples",
+        "boot_p95_ms",
+        "battery_samples",
+        "battery_p95_mwh",
+        "hang_events",
+        "crash_events",
+        "idle_cpu_p05_pct",
+        "working_set_mean_mb"
+      ],
+      "title": "DashboardCohort",
+      "type": "object"
+    },
+    "DashboardTotals": {
+      "additionalProperties": false,
+      "properties": {
+        "devices": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Devices",
+          "type": "integer"
+        },
+        "latest_sample_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest Sample At"
+        },
+        "observations": {
+          "maximum": 1000000,
+          "minimum": 0,
+          "title": "Observations",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "observations",
+        "devices",
+        "latest_sample_at"
+      ],
+      "title": "DashboardTotals",
+      "type": "object"
+    },
+    "DashboardWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "End",
+          "type": "string"
+        },
+        "hours": {
+          "enum": [
+            1,
+            6,
+            24,
+            168
+          ],
+          "title": "Hours",
+          "type": "integer"
+        },
+        "start": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "hours"
+      ],
+      "title": "DashboardWindow",
+      "type": "object"
+    },
+    "GateCohortSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "gpu_driver_version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gpu Driver Version"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/GateMetricDelta"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "oem_model": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^\\s\\x00-\\x1f\\x7f](?:[^\\x00-\\x1f\\x7f]*[^\\s\\x00-\\x1f\\x7f])?$",
+          "title": "Oem Model",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "BLOCK"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "oem_model",
+        "gpu_driver_version",
+        "verdict",
+        "metrics"
+      ],
+      "title": "GateCohortSummary",
+      "type": "object"
+    },
+    "GateHistoryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_build": {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "title": "Baseline Build",
+          "type": "string"
+        },
+        "candidate_build": {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "title": "Candidate Build",
+          "type": "string"
+        },
+        "cohorts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GateCohortSummary"
+          },
+          "maxItems": 128,
+          "title": "Cohorts",
+          "type": "array"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "report_available": {
+          "title": "Report Available",
+          "type": "boolean"
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "BLOCK"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseline_build",
+        "candidate_build",
+        "evaluated_at",
+        "verdict",
+        "report_available"
+      ],
+      "title": "GateHistoryEntry",
+      "type": "object"
+    },
+    "GateMetricDelta": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_value": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Value"
+        },
+        "candidate_value": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Candidate Value"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delta"
+        },
+        "delta_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delta Pct"
+        },
+        "metric": {
+          "enum": [
+            "boot_duration_ms",
+            "battery_drain_mw_hr",
+            "app_hang_count",
+            "app_crash_count"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "battery_unobserved",
+            "insufficient_devices",
+            "no_adverse_shift",
+            "below_threshold",
+            "not_significant",
+            "warn_threshold",
+            "block_threshold"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "statistic": {
+          "enum": [
+            "p05",
+            "p95",
+            "mean"
+          ],
+          "title": "Statistic",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "PASS",
+                "WARN",
+                "BLOCK"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "SKIP",
+              "type": "string"
+            }
+          ],
+          "title": "Status"
+        }
+      },
+      "required": [
+        "metric",
+        "statistic",
+        "baseline_value",
+        "candidate_value",
+        "delta",
+        "delta_pct",
+        "status",
+        "reason"
+      ],
+      "title": "GateMetricDelta",
+      "type": "object"
+    }
+  },
+  "$id": "urn:canarybench:dashboard-snapshot:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "builds": {
+      "items": {
+        "$ref": "#/$defs/DashboardBuildSummary"
+      },
+      "maxItems": 12,
+      "title": "Builds",
+      "type": "array"
+    },
+    "builds_truncated": {
+      "title": "Builds Truncated",
+      "type": "boolean"
+    },
+    "cohorts": {
+      "items": {
+        "$ref": "#/$defs/DashboardCohort"
+      },
+      "maxItems": 128,
+      "title": "Cohorts",
+      "type": "array"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/GateHistoryEntry"
+      },
+      "maxItems": 12,
+      "title": "Gates",
+      "type": "array"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "ring": {
+      "enum": [
+        "canary",
+        "beta",
+        "release"
+      ],
+      "title": "Ring",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "dashboard.v1",
+      "default": "dashboard.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "selected_build": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]{1,10}(?:\\.[0-9]{1,10}){0,3}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selected Build"
+    },
+    "totals": {
+      "$ref": "#/$defs/DashboardTotals"
+    },
+    "window": {
+      "$ref": "#/$defs/DashboardWindow"
+    }
+  },
+  "required": [
+    "generated_at",
+    "ring",
+    "window",
+    "totals",
+    "builds",
+    "builds_truncated",
+    "selected_build",
+    "cohorts",
+    "gates"
+  ],
+  "title": "DashboardSnapshot",
+  "type": "object"
+}

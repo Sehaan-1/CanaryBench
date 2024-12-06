@@ -1,0 +1,12 @@
+{
+  "name": "canarybench-agent",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "cli11",
+    "doctest",
+    "jsoncons",
+    "pugixml",
+    "curl",
+    "sqlite3"
+  ]
+}

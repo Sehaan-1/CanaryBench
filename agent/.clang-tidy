@@ -1,0 +1,6 @@
+Checks: >-
+  -*,clang-analyzer-core.*,clang-analyzer-cplusplus.*,clang-analyzer-deadcode.DeadStores,
+  bugprone-use-after-move,bugprone-unused-return-value,bugprone-unchecked-optional-access,
+  performance-unnecessary-copy-initialization,modernize-use-nullptr
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*agent/src/.*'

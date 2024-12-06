@@ -1,0 +1,5 @@
+#pragma once
+
+namespace cb {
+inline constexpr char v1_schema[] = R"canary(@V1_SCHEMA@)canary";
+}

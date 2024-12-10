@@ -1,0 +1,63 @@
+services:
+  api:
+    image: canarybench-api:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    command:
+      - canarybench-ingest
+      - --database
+      - /data/canarybench.duckdb
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - canarybench-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  seed:
+    image: canarybench-api:local
+    command: ["python", "scripts/seed_demo.py"]
+    environment:
+      CANARYBENCH_API_URL: "http://api:8000"
+      CANARYBENCH_GATE_ENDPOINT: "http://api:8000/v1/gate"
+      CANARYBENCH_DEMO_SCENARIO: "${CANARYBENCH_DEMO_SCENARIO:-all}"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  canarybench-data:

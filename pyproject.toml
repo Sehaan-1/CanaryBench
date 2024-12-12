@@ -6,6 +6,7 @@ build-backend = "uv_build"
 name = "canarybench"
 version = "0.1.0"
 description = "CanaryBench fleet telemetry, replay and build regression analysis"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=2.0.1,<2.1",

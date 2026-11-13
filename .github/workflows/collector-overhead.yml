@@ -7,6 +7,7 @@ on:
       # The collector compiles schemas/v1/telemetry.schema.json in at configure
       # time (agent/CMakeLists.txt), so schema edits must rebuild it too.
       - 'schemas/**'
+      - 'pyproject.toml'
   workflow_dispatch:
 
 permissions:

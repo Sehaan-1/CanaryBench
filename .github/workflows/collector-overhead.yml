@@ -8,6 +8,7 @@ on:
       # time (agent/CMakeLists.txt), so schema edits must rebuild it too.
       - 'schemas/**'
       - 'pyproject.toml'
+      - '.github/workflows/collector-overhead.yml'
   workflow_dispatch:
 
 permissions:

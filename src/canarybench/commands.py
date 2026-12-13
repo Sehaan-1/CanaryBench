@@ -111,26 +111,32 @@ def _run_gate(args: argparse.Namespace) -> int:
         return 2
 
     try:
-        with httpx.Client(
-            timeout=httpx.Timeout(_GATE_TIMEOUT_S, connect=2.0),
-            follow_redirects=False,
-            trust_env=False,
-        ) as client:
-            response = client.post(
+        with (
+            httpx.Client(
+                timeout=httpx.Timeout(_GATE_TIMEOUT_S, connect=2.0),
+                follow_redirects=False,
+                trust_env=False,
+            ) as client,
+            client.stream(
+                "POST",
                 endpoint.url,
                 json=request.model_dump(mode="json"),
                 headers={"Accept-Encoding": "identity"},
-            )
-        if response.status_code != 200:
-            _LOG.error("gate.service_rejected", extra={"status": response.status_code})
-            return 1
-        if (
-            len(response.content) > _MAX_REPLY_BYTES
-            or response.headers.get("content-encoding", "identity").lower() != "identity"
+            ) as response,
         ):
-            _LOG.error("gate.invalid_reply", extra={"error_type": "ResponseLimit"})
-            return 1
-        report = GateReport.model_validate_json(response.content)
+            if response.status_code != 200:
+                _LOG.error("gate.service_rejected", extra={"status": response.status_code})
+                return 1
+            if response.headers.get("content-encoding", "identity").lower() != "identity":
+                _LOG.error("gate.invalid_reply", extra={"error_type": "ResponseLimit"})
+                return 1
+            body = bytearray()
+            for chunk in response.iter_bytes():
+                if len(body) + len(chunk) > _MAX_REPLY_BYTES:
+                    _LOG.error("gate.invalid_reply", extra={"error_type": "ResponseLimit"})
+                    return 1
+                body.extend(chunk)
+        report = GateReport.model_validate_json(body)
         if report.request != request:
             _LOG.error("gate.invalid_reply", extra={"error_type": "RequestMismatch"})
             return 1
